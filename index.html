@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Drill 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="div">
+        <h1>electricity Consumption Classifier</h1>
+        <p>enter your monthly electricity usage in kilowatt-hours (kWh) to find out your consumption category</p>
+        <h2>reference able</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>category</th>
+                    <th>usage (kWh)</th>
+                    <th>decription</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>lifeline consumer</td>
+                    <td>0 – 100</td>
+                    <td>discounted electricity rates</td>
+                </tr>
+                <tr>
+                    <td>low consumption</td>
+                    <td>101 – 200</td>
+                    <td>normal residential rate</td>
+                </tr>
+                <tr>
+                    <td>average consumption</td>
+                    <td>201 – 300</td>
+                    <td>yypical electricity usage</td>
+                </tr>
+                <tr>
+                    <td>high consumption</td>
+                    <td>301 – 500</td>
+                    <td>higher electricity usage</td>
+                </tr>
+                <tr>
+                    <td>very high consumption</td>
+                    <td>above 500</td>
+                    <td>heavy electricity users</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2>check ya shelf</h2>
+        <label for="kwh">enter kWh usage</label>
+        <input type="number" id="kwh" class="form-control" placeholder="e.g. 250" min="0"><br>
+        <button class="btn btn-primary" onclick="classify()">check yaself</button>
+        <p id="result"></p>
+    </div>
+    <div class="div">
+        <h2>sources</h2>
+        <ul>
+            <li><a href="https://www.meralco.com.ph" target="_blank">Meralco — Electricity Rate Information</a></li>
+            <li><a href="https://www.doe.gov.ph" target="_blank">Department of Energy Philippines</a></li>
+        </ul>
+    </div>
+    <script>
+        function classify(){
+            let kwh = parseFloat(document.getElementById("kwh").value);
+            let cate;
+            if (isNaN(kwh) || kwh < 0) {
+                document.getElementById("result").innerHTML = "Please enter a valid value.";
+            } else if (kwh <= 100){
+                cate = "lifeline Consumer, discounted electricity rates";
+
+            } else if (kwh <= 200){
+                cate = "low Consumption, normal residential rate";
+
+            } else if (kwh <= 300){
+                cate = "average Consumption, typical electricity usage";
+
+            } else if (kwh <= 500){
+                cate = "high Consumption, higher electricity usage";
+
+            } else{
+                cate = "very high consumption, heavy electricity users";
+            }
+            if (cate){
+                document.getElementById("result").innerHTML =
+                    "usage: <strong>" + kwh + " kWh</strong><br>" +
+                    "category: <strong>" + cate + "</strong><br>";
+            }
+        }
+    </script>
+</body>
+</html>
